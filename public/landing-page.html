@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="安卓应用下载 - 快速、安全、便捷">
+    <title id="page-title">应用下载</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部区域 -->
+        <header class="header">
+            <div class="back-btn" onclick="history.back()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+            </div>
+        </header>
+
+        <!-- 主要内容区 -->
+        <main class="main-content">
+            <!-- 应用信息卡片 -->
+            <div class="app-card">
+                <div class="app-icon-wrapper">
+                    <img id="app-icon" src="https://via.placeholder.com/120" alt="应用图标" class="app-icon">
+                    <div class="icon-shadow"></div>
+                </div>
+
+                <h1 id="app-name" class="app-name">应用名称</h1>
+
+                <div class="app-meta">
+                    <span class="version-badge" id="version-info">v1.0.0</span>
+                    <span class="size-info" id="size-info">25.6 MB</span>
+                </div>
+
+                <p id="app-description" class="app-description">
+                    这是一个精美的安卓应用,提供优质的用户体验和强大的功能。
+                </p>
+
+                <!-- 应用详情 -->
+                <div class="app-details">
+                    <div class="detail-item">
+                        <span class="detail-label">包名</span>
+                        <span id="package-name" class="detail-value">com.example.app</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">版本号</span>
+                        <span id="version-code" class="detail-value">100</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">最低安卓版本</span>
+                        <span id="min-sdk" class="detail-value">Android 5.0+</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">更新时间</span>
+                        <span id="update-time" class="detail-value">2025-12-03</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 下载按钮 -->
+            <div class="download-section">
+                <button id="download-btn" class="download-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    立即下载
+                </button>
+
+                <div class="download-stats">
+                    <span id="download-count">下载次数: 0</span>
+                </div>
+            </div>
+
+            <!-- 二维码区域 -->
+            <div class="qrcode-section">
+                <h3 class="section-title">扫码下载</h3>
+                <div class="qrcode-wrapper">
+                    <canvas id="qrcode"></canvas>
+                </div>
+                <p class="qrcode-tip">使用手机扫描二维码快速下载</p>
+            </div>
+
+            <!-- 安装步骤 -->
+            <div class="install-guide">
+                <h3 class="section-title">安装步骤</h3>
+                <div class="steps">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>下载APK文件</h4>
+                            <p>点击"立即下载"按钮或扫描二维码下载</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>允许安装未知来源</h4>
+                            <p>在手机设置中允许安装来自此来源的应用</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>安装应用</h4>
+                            <p>打开下载的APK文件,按提示完成安装</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 更新日志 -->
+            <div class="changelog-section">
+                <h3 class="section-title">更新日志</h3>
+                <div id="changelog" class="changelog-content">
+                    <ul>
+                        <li>优化用户界面体验</li>
+                        <li>修复已知问题</li>
+                        <li>提升应用性能</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 历史版本 -->
+            <div class="version-history">
+                <h3 class="section-title">历史版本</h3>
+                <div id="version-list" class="version-list">
+                    <!-- 动态加载历史版本 -->
+                </div>
+            </div>
+        </main>
+
+        <!-- 底部信息 -->
+        <footer class="footer">
+            <p>&copy; 2025 应用分发平台. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- 加载提示 -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>加载中...</p>
+    </div>
+
+    <!-- Toast提示 -->
+    <div id="toast" class="toast"></div>
+
+    <!-- 引入QRCode库和自定义脚本 -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - 应用分发平台</title>
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>分发平台</h2>
+                <div class="user-info">
+                    <span id="username">管理员</span>
+                    <button onclick="logout()" class="btn-logout">退出</button>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" onclick="showPage('dashboard')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>仪表盘</span>
+                </a>
+                <a href="#apps" class="nav-item" onclick="showPage('apps')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    </svg>
+                    <span>应用管理</span>
+                </a>
+                <a href="#upload" class="nav-item" onclick="showPage('upload')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <span>上传APK</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 登录页面 -->
+            <div id="login-page" class="page active">
+                <div class="login-box">
+                    <h1>管理后台登录</h1>
+                    <form id="login-form" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label>用户名</label>
+                            <input type="text" id="login-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>密码</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn-primary">登录</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 仪表盘 -->
+            <div id="dashboard-page" class="page">
+                <h1 class="page-title">仪表盘</h1>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="stat-apps">0</h3>
+                            <p>应用总数</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="stat-versions">0</h3>
+                            <p>版本总数</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="stat-downloads">0</h3>
+                            <p>下载总数</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="stat-users">0</h3>
+                            <p>用户总数</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-downloads">
+                    <h2>最近下载</h2>
+                    <div id="recent-downloads-list" class="downloads-list">
+                        <!-- 动态加载 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 应用管理 -->
+            <div id="apps-page" class="page">
+                <div class="page-header">
+                    <h1 class="page-title">应用管理</h1>
+                    <div class="page-actions">
+                        <input type="text" id="search-input" placeholder="搜索应用..." class="search-input">
+                        <button onclick="loadApps()" class="btn-secondary">刷新</button>
+                    </div>
+                </div>
+
+                <div id="apps-list" class="apps-grid">
+                    <!-- 动态加载 -->
+                </div>
+            </div>
+
+            <!-- 上传APK -->
+            <div id="upload-page" class="page">
+                <h1 class="page-title">上传APK</h1>
+
+                <div class="upload-container">
+                    <form id="upload-form" onsubmit="handleUpload(event)">
+                        <div class="upload-area" id="upload-area">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p>拖拽APK文件到此处,或点击选择文件</p>
+                            <input type="file" id="apk-file" accept=".apk" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>应用描述(可选)</label>
+                            <textarea id="app-description" rows="4" placeholder="输入应用描述..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>应用分类(可选)</label>
+                            <select id="app-category">
+                                <option value="其他">其他</option>
+                                <option value="工具">工具</option>
+                                <option value="娱乐">娱乐</option>
+                                <option value="社交">社交</option>
+                                <option value="游戏">游戏</option>
+                                <option value="教育">教育</option>
+                                <option value="生活">生活</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>更新日志(可选)</label>
+                            <textarea id="changelog" rows="4" placeholder="输入本次更新内容..."></textarea>
+                        </div>
+
+                        <div class="upload-progress" id="upload-progress" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                            <p id="progress-text">上传中... 0%</p>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-large">上传APK</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast通知 -->
+    <div id="toast" class="toast"></div>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>
